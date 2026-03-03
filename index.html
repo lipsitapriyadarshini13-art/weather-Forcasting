@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Metadata for SEO and Responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Professional Weather Forecast page with stunning CSS animations and responsive design.">
+    <title>Weather Forecast | Premium Studio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for generic icons (if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-mode">
+    <div class="background-gradient"></div>
+    <div class="weather-effects"></div>
+
+    <div class="container">
+        <!-- Header / Search Section -->
+        <header class="fade-in">
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <h1>Weather Forecast</h1>
+            </div>
+            <!-- Search and Controls Area -->
+            <div class="search-container">
+                <div class="search-filters">
+                    <button class="filter-btn active" data-filter="all">World</button>
+                    <button class="filter-btn" data-filter="india">India</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="city-input" list="city-list" placeholder="Search for a city...">
+                    <datalist id="city-list">
+                        <!-- Suggestions will be populated via JS -->
+                    </datalist>
+                    <button id="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+                    <button id="location-btn" title="Detect Location"><i class="fas fa-location-arrow"></i></button>
+                </div>
+                <div class="controls">
+                    <!-- Refresh Button with Spin Animation Link -->
+                    <button id="refresh-btn" title="Refresh Data"><i class="fas fa-sync-alt"></i></button>
+                    <!-- Dark/Light Mode Toggle Switch -->
+                    <button id="theme-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+                </div>
+            </div>
+            <!-- Recent Searches Section -->
+            <div id="recent-searches" class="recent-searches fade-in">
+                <span>Recent: </span>
+                <div id="recent-list" class="recent-list">
+                    <!-- Recent items injected here -->
+                </div>
+            </div>
+            <!-- Loading and Error States -->
+            <div id="loader" class="loader hidden"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+            <div id="error-msg" class="error-msg hidden">City not found. Please try again.</div>
+        </header>
+
+        <main id="weather-main">
+            <!-- Current Weather Section -->
+            <section class="current-weather fade-in">
+                <div class="weather-main-info">
+                    <h2 id="city-name" class="city">Bhubaneswar, India</h2>
+                    <p id="date" class="date">--</p>
+                    <p class="update-time">Last updated: <span id="last-updated">--:--</span></p>
+
+                    <div class="weather-visual">
+                        <!-- Animated Sun (CSS only) -->
+                        <div id="weather-icon-container" class="weather-icon sunny">
+                            <div class="sun">
+                                <div class="rays"></div>
+                            </div>
+                        </div>
+                        <div class="temp-display">
+                            <span id="current-temp" class="temp">24</span><span class="unit">°C</span>
+                        </div>
+                    </div>
+
+                    <h3 id="weather-condition" class="condition">Sunny Day</h3>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-temperature-half"></i>
+                        <div class="detail-text">
+                            <span id="feels-like">--</span><small>°C</small>
+                            <p>Feels Like</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-droplet"></i>
+                        <div class="detail-text">
+                            <span id="humidity">--</span>
+                            <p>Humidity</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <div class="detail-text">
+                            <span id="wind-speed">--</span>
+                            <p>Wind Speed</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-gauge-high"></i>
+                        <div class="detail-text">
+                            <span id="pressure">--</span><small>hPa</small>
+                            <p>Pressure</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <p class="api-note">Data provided by OpenWeatherMap API. Updated in real time.</p>
+
+            <!-- 3-Day Forecast Section -->
+            <section class="forecast fade-in">
+                <h2 class="forecast-title">3-Day Forecast</h2>
+                <div class="forecast-grid" id="forecast-grid">
+                    <!-- Forecast Card 1 -->
+                    <div class="forecast-card">
+                        <p class="forecast-date">Tomorrow</p>
+                        <div class="forecast-icon rain">
+                            <div class="cloud"></div>
+                            <div class="rain-drops">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <p class="forecast-cond">Light Rain</p>
+                        <div class="forecast-temps">
+                            <span class="max">18°C</span>
+                            <span class="min">14°C</span>
+                        </div>
+                    </div>
+
+                    <!-- Forecast Card 2 -->
+                    <div class="forecast-card">
+                        <p class="forecast-date">Saturday</p>
+                        <div class="forecast-icon cloudy">
+                            <div class="cloud"></div>
+                            <div class="cloud-small"></div>
+                        </div>
+                        <p class="forecast-cond">Cloudy</p>
+                        <div class="forecast-temps">
+                            <span class="max">21°C</span>
+                            <span class="min">16°C</span>
+                        </div>
+                    </div>
+
+                    <!-- Forecast Card 3 -->
+                    <div class="forecast-card">
+                        <p class="forecast-date">Sunday</p>
+                        <div class="forecast-icon sunny">
+                            <div class="sun">
+                                <div class="rays"></div>
+                            </div>
+                        </div>
+                        <p class="forecast-cond">Clear Sky</p>
+                        <div class="forecast-temps">
+                            <span class="max">26°C</span>
+                            <span class="min">19°C</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="fade-in">
+            <p>&copy; 2026 Weather Forecast. Professional Studio.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
